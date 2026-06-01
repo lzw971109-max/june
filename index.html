@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>腾讯6月激励一览表</title><style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#fff;color:#1a1a2e;width:1280px;margin:0 auto;-webkit-font-smoothing:antialiased}
+.page{width:1280px;padding:36px 40px 32px;background:linear-gradient(180deg,#f8fdfa 0%,#fff 380px)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#07c160 0%,#06ad56 50%,#04874a 100%);border-radius:20px;padding:30px 40px 26px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(7,193,96,.18)}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,.12) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'☀ SUMMER';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:78px;font-weight:900;color:rgba(255,255,255,.10);letter-spacing:2px;line-height:1;font-style:italic}
+.hero-row{display:flex;align-items:flex-end;gap:16px;margin-bottom:8px;position:relative;z-index:2}
+.hero h1{font-size:32px;font-weight:900;letter-spacing:1px;line-height:1}
+.hero h1 .accent{color:#fff64d}
+.hero .sub-title{font-size:14px;opacity:.9;font-weight:500;padding-bottom:3px}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:14px;font-size:13px;font-weight:600;margin-top:8px;backdrop-filter:blur(6px);position:relative;z-index:2}
+
+/* PHASE BAR (新增 - 模仿字节顶部阶段标题) */
+.phase-bar{display:grid;grid-template-columns:1fr 1.2fr 1fr 1.4fr;gap:0;margin-bottom:14px;border-radius:10px;overflow:hidden;border:1.5px solid #e5e7eb;background:#fff}
+.phase-cell{padding:10px 16px;display:flex;flex-direction:column;gap:2px;position:relative;border-right:1px solid #e5e7eb}
+.phase-cell:last-child{border-right:none}
+.phase-cell::before{content:'';position:absolute;left:0;top:0;right:0;height:3px}
+.phase-cell.green::before{background:#07c160}
+.phase-cell.red::before{background:linear-gradient(90deg,#ef4444,#f97316)}
+.phase-cell.gold::before{background:#f59e0b}
+.phase-cell.purple::before{background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+.phase-num{font-size:10px;font-weight:700;color:#9ca3af;letter-spacing:1.5px}
+.phase-name{font-size:14px;font-weight:800;color:#1a1a2e}
+.phase-name .star{color:#f59e0b;margin-left:4px}
+.phase-date{font-size:11px;color:#6b7280;font-weight:600}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;padding:10px 18px;background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;margin-bottom:14px;font-size:12px;color:#4b5563;align-items:center;flex-wrap:wrap}
+.legend-title{font-weight:700;color:#1a1a2e;margin-right:4px;font-size:12px}
+.legend-item{display:flex;align-items:center;gap:5px;font-weight:500}
+.legend-swatch{width:14px;height:14px;border-radius:4px;flex-shrink:0}
+.legend-swatch.green{background:#07c160}
+.legend-swatch.blue{background:#1a73e8}
+.legend-swatch.orange{background:#f59e0b}
+.legend-swatch.pink{background:#e91e8c}
+
+/* MAIN LAYOUT: cal + sidebar - 等高对齐 */
+.main-layout{display:grid;grid-template-columns:1fr 400px;gap:18px;margin-bottom:18px;align-items:stretch}
+
+/* CALENDAR - 高度跟随右侧自动拉伸 */
+.cal-wrap{background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.03);display:flex;flex-direction:column}
+.cal-header-row{display:grid;grid-template-columns:60px repeat(7,1fr);background:linear-gradient(180deg,#f9fafb,#fafbfc);border-bottom:1.5px solid #e5e7eb}
+.cal-header-cell{padding:12px 0;text-align:center;font-size:12px;font-weight:700;color:#6b7280;letter-spacing:1px}
+.cal-header-cell.weekend{color:#06ad56}
+.cal-row{display:grid;grid-template-columns:60px repeat(7,1fr);border-bottom:1px solid #f0f0f0;flex:1}
+.cal-row:last-child{border-bottom:none}
+.cal-week-label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-right:1.5px solid #e5e7eb;padding:8px 4px;text-align:center}
+.cal-week-label.w1{background:linear-gradient(180deg,#fef3e6,#fff5e6)}
+.cal-week-label.w2{background:linear-gradient(180deg,#fee2e2,#fef2f2)}
+.cal-week-label.w3{background:linear-gradient(180deg,#fce4f0,#fef0f7)}
+.cal-week-label.w4{background:linear-gradient(180deg,#ede9fe,#f5f3ff)}
+.cal-week-label.w5{background:linear-gradient(180deg,#e6f9ef,#f0fdf4)}
+.cal-week-label .wk-num{font-size:14px;font-weight:900;color:#1a1a2e;line-height:1}
+.cal-week-label .wk-theme{font-size:9px;font-weight:700;color:#6b7280;line-height:1.3;writing-mode:vertical-rl;letter-spacing:1px;margin-top:2px}
+.cal-cell{min-height:104px;padding:8px 7px 7px;border-right:1px solid #f0f0f0;display:flex;flex-direction:column;position:relative;transition:.2s;background:#fff}
+.cal-cell:last-child{border-right:none}
+.cal-cell.empty{background:#fafafa}
+.cal-cell.peak-day{background:linear-gradient(135deg,#fff9e6 0%,#fffefa 60%);box-shadow:inset 0 0 0 2px #f59e0b}
+.cal-cell.peak-day-pink{background:linear-gradient(135deg,#fdf4ff 0%,#fefefe 60%);box-shadow:inset 0 0 0 2px #d946ef}
+/* 第一波连续框区: 6.4-6.10 红色 */
+.cal-cell.wave1{background:#fef2f2;border-top:2px solid #ef4444;border-bottom:2px solid #ef4444}
+.cal-cell.wave1-start{border-left:2px solid #ef4444;border-radius:6px 0 0 6px}
+.cal-cell.wave1-end{border-right:2px solid #ef4444;border-radius:0 6px 6px 0}
+.cal-cell.wave1-row1-end{border-right:2px solid #ef4444}
+.cal-cell.wave1-row2-start{border-left:2px solid #ef4444}
+/* 第二波连续框区: 6.22-6.30 紫色 */
+.cal-cell.wave2{background:#faf5ff;border-top:2px solid #8b5cf6;border-bottom:2px solid #8b5cf6}
+.cal-cell.wave2-start{border-left:2px solid #8b5cf6;border-radius:6px 0 0 6px}
+.cal-cell.wave2-end{border-right:2px solid #8b5cf6;border-radius:0 6px 6px 0}
+.cal-cell.wave2-row1-end{border-right:2px solid #8b5cf6}
+.cal-cell.wave2-row2-start{border-left:2px solid #8b5cf6}
+.cal-day{font-size:18px;font-weight:900;color:#1a1a2e;line-height:1;display:flex;align-items:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.cal-day .badge{font-size:9px;font-weight:800;padding:3px 6px;border-radius:5px;letter-spacing:.3px}
+.cal-day .badge.peak{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 1px 4px rgba(245,158,11,.3)}
+.cal-day .badge.peak-red{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 1px 4px rgba(239,68,68,.3)}
+.cal-day .badge.peak-pink{background:linear-gradient(135deg,#d946ef,#a21caf);color:#fff;box-shadow:0 1px 4px rgba(217,70,239,.3)}
+.cal-day .badge.peak-purple{background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;box-shadow:0 1px 4px rgba(139,92,246,.3)}
+.cal-blocks{display:flex;flex-direction:column;gap:3px;margin-top:auto}
+.cal-block{font-size:10px;font-weight:700;padding:4px 6px;border-radius:4px;color:#fff;text-align:center;letter-spacing:.2px;line-height:1.2}
+.cal-block.green{background:#07c160}
+.cal-block.blue{background:#1a73e8}
+.cal-block.blue.star{background:linear-gradient(90deg,#1a73e8,#1d4ed8);box-shadow:inset 0 -1px 0 rgba(0,0,0,.1)}
+.cal-block.orange{background:#f59e0b}
+.cal-block.pink{background:#e91e8c}
+
+/* SIDEBAR */
+.incent-side{display:flex;flex-direction:column;gap:12px}
+.incent-side-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;color:#1a1a2e}
+.incent-side-title::before{content:'';width:3px;height:14px;background:#07c160;border-radius:2px}
+.incent-card{border:1.5px solid #e5e7eb;border-radius:12px;padding:14px 16px 14px;background:#fff;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.incent-card::before{content:'';position:absolute;left:0;top:0;right:0;height:4px}
+.incent-card.green::before{background:linear-gradient(90deg,#07c160,#06ad56)}
+.incent-card.blue::before{background:linear-gradient(90deg,#1a73e8,#1d4ed8)}
+.incent-card.orange::before{background:linear-gradient(90deg,#f59e0b,#d97706)}
+.ic-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding-top:4px}
+.ic-icon{font-size:18px}
+.ic-title{font-size:15px;font-weight:800;flex:1}
+.ic-title.green{color:#06ad56}
+.ic-title.blue{color:#1a73e8}
+.ic-title.orange{color:#d97706}
+.ic-period{font-size:10px;color:#9ca3af;font-weight:700;background:#f5f5f5;padding:2px 7px;border-radius:6px}
+.ic-bignum{display:flex;gap:8px;margin:8px 0;padding:8px 10px;border-radius:8px}
+.ic-bignum.green{background:linear-gradient(135deg,#e6f9ef,#f0fdf4)}
+.ic-bignum.blue{background:linear-gradient(135deg,#e8f0fe,#f0f7ff)}
+.ic-bignum.orange{background:linear-gradient(135deg,#fef3e6,#fff7ed)}
+.ic-bignum-item{flex:1;text-align:center}
+.ic-bignum-num{font-size:18px;font-weight:900;line-height:1;margin-bottom:2px}
+.ic-bignum-num.green{color:#06ad56}.ic-bignum-num.blue{color:#1a73e8}.ic-bignum-num.orange{color:#d97706}
+.ic-bignum-lbl{font-size:9px;color:#6b7280;font-weight:600}
+.ic-summary{font-size:12px;color:#4b5563;line-height:1.6;margin-bottom:6px;font-weight:500}
+.ic-summary b{color:#1a1a2e;font-weight:700}
+.ic-points{list-style:none;padding:0;margin-bottom:8px}
+.ic-points li{font-size:11.5px;color:#4b5563;padding:3px 0 3px 14px;position:relative;line-height:1.55}
+.ic-points li::before{content:'';position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%}
+.ic-points.green li::before{background:#07c160}
+.ic-points.blue li::before{background:#1a73e8}
+.ic-points.orange li::before{background:#f59e0b}
+.ic-points li b{color:#1a1a2e;font-weight:700}
+.ic-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#06ad56;text-decoration:none;padding:5px 10px;background:#e6f9ef;border-radius:5px;margin-top:2px}
+.ic-link.blue{color:#1a73e8;background:#e8f0fe}
+.ic-link::after{content:'→';font-weight:900}
+.ic-link.multi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:transparent;padding:0;margin-top:4px}
+.ic-link.multi a{color:#d97706;background:#fef3e6;padding:4px 8px;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;display:block;width:100%}
+
+/* PEAK BAR (新增 - 底部流量高峰条) */
+.peak-bar{background:linear-gradient(90deg,#fff9e6,#fef3e6);border:1.5px solid #fde68a;border-radius:10px;padding:12px 18px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.peak-bar-label{font-size:12px;font-weight:800;color:#92400e;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.peak-bar-label::before{content:'⭐';font-size:14px}
+.peak-bar-items{flex:1;display:flex;justify-content:space-around;gap:8px}
+.peak-day-item{font-size:11px;font-weight:700;color:#d97706;background:#fff;padding:4px 12px;border-radius:6px;border:1px solid #fde68a;text-align:center}
+.peak-day-item b{display:block;font-size:13px;color:#92400e;font-weight:900}
+
+/* CAPABILITIES */
+.cap-card{border:1.5px solid #e5e7eb;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.03)}
+.cap-header{background:linear-gradient(135deg,#1a73e8,#1d4ed8);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:10px}
+.cap-header h3{font-size:16px;font-weight:800;flex:1}
+.cap-header-icon{font-size:18px}
+.cap-header .num{font-size:11px;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:10px;font-weight:600}
+.cap-body{padding:16px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cap-item{background:#fafbfc;border:1px solid #f0f0f0;border-radius:10px;padding:12px 14px}
+.cap-item-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.cap-num-circle{width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cap-item.green .cap-num-circle{background:#07c160}
+.cap-item.purple .cap-num-circle{background:#7c3aed}
+.cap-item.orange .cap-num-circle{background:#f59e0b}
+.cap-item-title{font-size:13px;font-weight:800;color:#1a1a2e}
+.cap-item-desc{font-size:11px;color:#6b7280;padding-left:29px;line-height:1.55}
+.cap-item-desc .hl{color:#06ad56;font-weight:700}
+.cap-item-desc .hl-blue{color:#1a73e8;font-weight:700}
+.cap-item-desc .hl-orange{color:#d97706;font-weight:700}
+
+/* footer */
+.footer{margin-top:18px;padding:12px 20px;background:linear-gradient(90deg,#f0fdf4,#fafbfc);border-radius:10px;display:flex;align-items:center;gap:16px;font-size:12px;color:#6b7280;border:1px solid #e5e7eb}
+.footer b{color:#1a1a2e;font-weight:700}
+.footer .div{width:1px;height:14px;background:#d1d5db}</style></head><body><div class="page">
+
+<div class="hero">
+  <div class="hero-row">
+    <h1>2026年6月 <span class="accent">暑期冲量</span> 激励一览表</h1>
+    <div class="sub-title">小店618 × 腾飞扶持 × 全域通激励</div>
+  </div>
+  <span class="hero-tag">☀️ 6.1 - 6.30 · 三线并行 · 两段腾飞重点</span>
+</div>
+
+<div class="phase-bar">
+  <div class="phase-cell green">
+    <span class="phase-num">阶段一</span>
+    <span class="phase-name">暑期启动期</span>
+    <span class="phase-date">6.1 — 6.3</span>
+  </div>
+  <div class="phase-cell red">
+    <span class="phase-num">阶段二【🔥第一波】</span>
+    <span class="phase-name">暑期冲量·腾飞重点<span class="star">★</span></span>
+    <span class="phase-date">6.4 — 6.10</span>
+  </div>
+  <div class="phase-cell gold">
+    <span class="phase-num">阶段三</span>
+    <span class="phase-name">暑期持续期</span>
+    <span class="phase-date">6.11 — 6.21</span>
+  </div>
+  <div class="phase-cell purple">
+    <span class="phase-num">阶段四【🔥第二波】</span>
+    <span class="phase-name">暑期冲量·腾飞重点<span class="star">★</span></span>
+    <span class="phase-date">6.22 — 6.30</span>
+  </div>
+</div>
+
+<div class="legend">
+  <span class="legend-title">图例</span>
+  <div class="legend-item"><span class="legend-swatch green"></span>满减券（小店618）</div>
+  <div class="legend-item"><span class="legend-swatch blue"></span>腾飞扶持</div>
+  <div class="legend-item"><span class="legend-swatch blue" style="background:linear-gradient(90deg,#1a73e8,#1d4ed8)"></span>腾飞重点（★）</div>
+  <div class="legend-item"><span class="legend-swatch orange"></span>全域通</div>
+  <div class="legend-item"><span class="legend-swatch pink"></span>大场直播建议</div>
+</div>
+
+<div class="main-layout">
+
+<div class="cal-wrap">
+  <div class="cal-header-row">
+    <div class="cal-header-cell"></div>
+    <div class="cal-header-cell">周一</div><div class="cal-header-cell">周二</div>
+    <div class="cal-header-cell">周三</div><div class="cal-header-cell">周四</div>
+    <div class="cal-header-cell">周五</div>
+    <div class="cal-header-cell weekend">周六</div><div class="cal-header-cell weekend">周日</div>
+  </div>
+  <div class="cal-row"><div class="cal-week-label w1"><span class="wk-num">W1</span><span class="wk-theme">暑期启动</span></div><div class="cal-cell "><div class="cal-day">1</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">2</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">3</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave1 wave1-start"><div class="cal-day">4 <span class="badge peak-red">🔥第一波启动</span></div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave1"><div class="cal-day">5</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave1"><div class="cal-day">6</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block pink">大场</span></div></div><div class="cal-cell wave1 wave1-row1-end"><div class="cal-day">7</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div></div><div class="cal-row"><div class="cal-week-label w2"><span class="wk-num">W2</span><span class="wk-theme">冲量延续</span></div><div class="cal-cell wave1 wave1-row2-start"><div class="cal-day">8</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block pink">大场</span></div></div><div class="cal-cell wave1"><div class="cal-day">9</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave1 wave1-end"><div class="cal-day">10 <span class="badge peak-red">第一波末</span></div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">11</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">12</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">13</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block pink">大场</span></div></div><div class="cal-cell "><div class="cal-day">14</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div></div><div class="cal-row"><div class="cal-week-label w3"><span class="wk-num">W3</span><span class="wk-theme">持续投放</span></div><div class="cal-cell "><div class="cal-day">15</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block pink">大场</span></div></div><div class="cal-cell "><div class="cal-day">16</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">17</div><div class="cal-blocks"><span class="cal-block green">满减券</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">18 <span class="badge peak-pink">满减末日</span></div><div class="cal-blocks"><span class="cal-block green">满减券末日</span><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">19</div><div class="cal-blocks"><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">20</div><div class="cal-blocks"><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell "><div class="cal-day">21</div><div class="cal-blocks"><span class="cal-block blue">腾飞</span><span class="cal-block orange">全域通</span></div></div></div><div class="cal-row"><div class="cal-week-label w4"><span class="wk-num">W4</span><span class="wk-theme">冲量再起</span></div><div class="cal-cell wave2 wave2-start"><div class="cal-day">22 <span class="badge peak-purple">🔥第二波启动</span></div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave2"><div class="cal-day">23</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave2"><div class="cal-day">24</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave2"><div class="cal-day">25</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave2"><div class="cal-day">26</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave2"><div class="cal-day">27</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block pink">大场</span></div></div><div class="cal-cell wave2 wave2-row1-end"><div class="cal-day">28</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div></div><div class="cal-row"><div class="cal-week-label w5"><span class="wk-num">W5</span><span class="wk-theme">月末延续</span></div><div class="cal-cell wave2 wave2-row2-start"><div class="cal-day">29</div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通</span></div></div><div class="cal-cell wave2 wave2-end"><div class="cal-day">30 <span class="badge peak-purple">月末</span></div><div class="cal-blocks"><span class="cal-block blue star">腾飞 ★</span><span class="cal-block orange">全域通末日</span></div></div><div class="cal-cell empty"></div><div class="cal-cell empty"></div><div class="cal-cell empty"></div><div class="cal-cell empty"></div><div class="cal-cell empty"></div></div>
+</div>
+
+<div class="incent-side">
+  <div class="incent-side-title">三大激励政策</div>
+
+  <div class="incent-card green">
+    <div class="ic-header">
+      <span class="ic-icon">🏪</span>
+      <span class="ic-title green">小店618 满减券</span>
+      <span class="ic-period">5.15 — 6.18</span>
+    </div>
+    <div class="ic-bignum green">
+      <div class="ic-bignum-item"><div class="ic-bignum-num green">12.5%</div><div class="ic-bignum-lbl">满减力度</div></div>
+      <div class="ic-bignum-item"><div class="ic-bignum-num green">100%</div><div class="ic-bignum-lbl">品牌全资</div></div>
+      <div class="ic-bignum-item"><div class="ic-bignum-num green">2.5%</div><div class="ic-bignum-lbl">大场最高返</div></div>
+    </div>
+    <div class="ic-summary">平台官方大促，<b>跨店满减补贴 + 直播大场激励（电商成长卡）</b>双轨。</div>
+    <ul class="ic-points green">
+      <li><b>跨店满减</b>：力度 ≤ 12.5%，优质品牌 100% 平台全资</li>
+      <li><b>大场激励</b>：GMV 30万起返 1.5%，最高 2.5%（叠加最高 5%），单次封顶 20万点</li>
+      <li><b>教育类绿色通道</b>：免提报满减商品即可报名直播大场</li>
+    </ul>
+    <a class="ic-link" href="https://store.weixin.qq.com/chengzhang/webdoc/wiki/9355/e13ece8503fe0d5c/growth_center_platform_notice/2" target="_blank">查看完整政策</a>
+  </div>
+
+  <div class="incent-card blue">
+    <div class="ic-header">
+      <span class="ic-icon">🚀</span>
+      <span class="ic-title blue">腾飞扶持</span>
+      <span class="ic-period">6.1 — 6.30</span>
+    </div>
+    <div class="ic-bignum blue">
+      <div class="ic-bignum-item"><div class="ic-bignum-num blue">6.4-6.10</div><div class="ic-bignum-lbl">第一波重点</div></div>
+      <div class="ic-bignum-item"><div class="ic-bignum-num blue">6.22-6.30</div><div class="ic-bignum-lbl">第二波重点</div></div>
+    </div>
+    <div class="ic-summary"><b>腾讯营销付费投放专属扶持</b>，全月覆盖，<b>两段重点扶持期</b>。</div>
+    <ul class="ic-points blue">
+      <li><b>6.4-6.10 第一波重点</b>：付费扶持力度集中，配合开门红集中放量</li>
+      <li><b>6.22-6.30 第二波重点</b>：扶持力度再次集中，引导收官二次投放、承接长尾转化</li>
+    </ul>
+    <a class="ic-link blue" href="#" target="_blank">详见腾飞扶持政策</a>
+  </div>
+
+  <div class="incent-card orange">
+    <div class="ic-header">
+      <span class="ic-icon">📦</span>
+      <span class="ic-title orange">全域通 激励</span>
+      <span class="ic-period">5.25 — 6.30</span>
+    </div>
+    <div class="ic-bignum orange">
+      <div class="ic-bignum-item"><div class="ic-bignum-num orange">100单</div><div class="ic-bignum-lbl">百单挑战</div></div>
+      <div class="ic-bignum-item"><div class="ic-bignum-num orange">10单</div><div class="ic-bignum-lbl">十单挑战</div></div>
+      <div class="ic-bignum-item"><div class="ic-bignum-num orange">3阶</div><div class="ic-bignum-lbl">投放任务</div></div>
+    </div>
+    <div class="ic-summary">小店广告（全域通）<b>三大挑战 + 投放任务</b>，红包激励叠加领取。</div>
+    <ul class="ic-points orange">
+      <li><b>30天百单挑战</b>：30天内达 100 单 → 红包，新客冷启利器</li>
+      <li><b>30天十单挑战</b>：30天内达 10 单 → 红包，入门门槛低</li>
+      <li><b>成长陪伴·投放任务</b>：完成首投/复投/加投 → 阶梯激励</li>
+    </ul>
+    <div class="ic-link multi">
+      <a href="https://docs.qq.com/doc/DUExXY0xXZHpocXV2" target="_blank">→ 30天百单挑战</a>
+      <a href="https://docs.qq.com/doc/DUFBxSU1ZSm9rWk9m" target="_blank">→ 30天十单挑战</a>
+      <a href="https://docs.qq.com/doc/DUEd1em9aQ3ZxakpK" target="_blank">→ 成长陪伴·投放任务</a>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="peak-bar">
+  <div class="peak-bar-label">关键节点</div>
+  <div class="peak-bar-items">
+    <div class="peak-day-item"><b>6.4</b>第一波启动</div>
+    <div class="peak-day-item"><b>6.10</b>第一波末段</div>
+    <div class="peak-day-item"><b>6.18</b>小店618 满减末日</div>
+    <div class="peak-day-item"><b>6.22</b>第二波启动</div>
+    <div class="peak-day-item"><b>6.30</b>月末延续</div>
+  </div>
+</div>
+
+<div class="cap-card">
+  <div class="cap-header">
+    <span class="cap-header-icon">⚡</span>
+    <h3>能力应用</h3>
+    <span class="num">4 项</span>
+  </div>
+  <div class="cap-body">
+    <div class="cap-item green">
+      <div class="cap-item-top"><div class="cap-num-circle">1</div><div class="cap-item-title">优选版位出价</div></div>
+      <div class="cap-item-desc">不同版位独立出价，<span class="hl">优选高转化版位加价投放</span>，提升整体ROI</div>
+    </div>
+    <div class="cap-item">
+      <div class="cap-item-top"><div class="cap-num-circle">2</div><div class="cap-item-title">24h下单 支持智投</div></div>
+      <div class="cap-item-desc">优化目标选用 24h下单，<span class="hl-blue">搭配智投自动调价</span>，全天候高效拿量</div>
+    </div>
+    <div class="cap-item purple">
+      <div class="cap-item-top"><div class="cap-num-circle">3</div><div class="cap-item-title">自主加热（一键起量）</div></div>
+      <div class="cap-item-desc">直播中一键起量，<span class="hl-blue">支持智投自动优化</span>起量效果，快速获取曝光</div>
+    </div>
+    <div class="cap-item orange">
+      <div class="cap-item-top"><div class="cap-num-circle">4</div><div class="cap-item-title">净成交ROI</div></div>
+      <div class="cap-item-desc">优化目标选用净成交ROI，<span class="hl-orange">扣除退款的真实成交计费</span>，结果导向更精准</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span><b>☀️ 暑期周期：</b>2026.6.1 - 6.30</span>
+  <div class="div"></div>
+  <span><b>🚀 第一波重点：</b>6.4-6.10</span>
+  <div class="div"></div>
+  <span><b>🚀 第二波重点：</b>6.22-6.30</span>
+  <div style="flex:1"></div>
+  <span style="color:#9ca3af">小店618 × 腾飞 × 全域通 三线并行</span>
+</div>
+
+</div></body></html>
